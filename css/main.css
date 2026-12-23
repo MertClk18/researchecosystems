@@ -226,7 +226,11 @@ section[class="band"] + section[class="band"] { padding-top: 0; }
 .prose p { color: #33435e; }
 .prose h3 { margin-top: 1.6em; }
 .note { background: var(--soft); border-left: 4px solid var(--teal); padding: 14px 18px; border-radius: 8px; }
-.ph-line { height: 12px; background: repeating-linear-gradient(90deg, var(--line) 0 70%, transparent 70% 100%); border-radius: 6px; }
+.note + .legal-prose { margin-top: 28px; }
+.legal-prose h2 { font-size: 22px; margin: 1.8em 0 .5em; }
+.legal-prose h2:first-child { margin-top: 0; }
+.legal-prose ul { padding-left: 1.3em; }
+.legal-prose li { margin: .35em 0; }
 .placeholder { display: flex; align-items: center; gap: 16px; padding: 28px; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted); font: 600 18px var(--f-head); }
 .placeholder p { margin: 0; }
 .placeholder .i { width: 32px; height: 32px; color: var(--teal-d); }
