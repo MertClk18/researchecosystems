@@ -1187,21 +1187,13 @@
 508,
 440
 ],
-"products/dspace-screen.webp": [
-1200,
-675
-],
 "products/gcris-logo.webp": [
 512,
 805
 ],
 "products/shots/gcris-heritage-home.webp": [
-1600,
-759
-],
-"products/shots/mira-summary.webp": [
-1600,
-784
+1408,
+737
 ],
 "team/berat-olmez.webp": [
 480,
@@ -1250,5 +1242,41 @@
 "team/tugkan-tuglular.webp": [
 480,
 480
+],
+"products/shots/mira-institution-scorecard.webp": [
+1620,
+716
+],
+"products/shots/mira-ranking-simulation.webp": [
+1700,
+740
+],
+"products/shots/mira-collaboration-network.webp": [
+1700,
+740
+],
+"products/shots/mira-sdg-analysis.webp": [
+1700,
+740
+],
+"products/dspace-latest.webp": [
+1160,
+433
+],
+"products/shots/mira-ranking-focus.webp": [
+1100,
+479
+],
+"products/shots/gcris-heritage-collections.webp": [
+1698,
+889
+],
+"products/shots/gcris-heritage-viewer.webp": [
+1406,
+736
+],
+"products/shots/gcris-heritage-3d.webp": [
+1395,
+730
 ]
 }

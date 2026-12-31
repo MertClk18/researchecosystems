@@ -292,6 +292,25 @@
     });
   });
 
+  // ---------- Screenshot gallery: open the full-size image in a dialog (plain link without JS)
+  const zoomLinks = $$('[data-zoom]');
+  if (zoomLinks.length && window.HTMLDialogElement) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'zoom';
+    dlg.innerHTML = '<img alt=""><p></p><button class="icon-btn" type="button" aria-label="Close">✕</button>';
+    document.body.append(dlg);
+    dlg.addEventListener('click', () => dlg.close());
+    zoomLinks.forEach((a) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const text = $('figcaption', a).textContent;
+      Object.assign($('img', dlg), { src: a.href, alt: text });
+      $('p', dlg).textContent = text;
+      dlg.setAttribute('aria-label', text);
+      dlg.showModal();
+    }));
+  }
+
   // ---------- Site assistant (rule-based demo; content comes from src/data/site.mjs)
   const bot = $('[data-chatbot]');
   if (bot) {
