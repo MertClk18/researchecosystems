@@ -427,7 +427,6 @@ html:has(.op-nav) { scroll-padding-top: calc(var(--header-h) + 70px); }
 .case-part { padding: 18px; border-radius: 12px; background: var(--soft); }
 .case-part h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-d); margin-bottom: 8px; }
 .case-part p { margin: 0; font-size: 15px; color: #33435e; }
-.case-todo { color: var(--muted) !important; font-style: italic; }
 .case blockquote { display: flex; gap: 12px; margin: 20px 0 0; font: 500 17px/1.6 var(--f-head); color: var(--navy); }
 .case blockquote .i { color: var(--teal-d); flex: none; }
 
@@ -837,6 +836,7 @@ a.pg-prev:hover .i { transform: scaleX(-1) translateX(3px); }
 .zoom p { margin: 0; padding: 12px 60px 14px 18px; font: 600 15px var(--f-head); color: var(--navy); }
 .zoom button { position: absolute; right: 10px; bottom: 6px; color: var(--navy); }
 /* Self-hosted product video */
+#video { scroll-margin-top: calc(var(--header-h) - 10px); }
 .video-fig { margin: 0 auto; max-width: 1040px; }
 .video-fig video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--navy); box-shadow: 0 26px 50px -28px rgba(0, 31, 84, .55); }
 .video-fig figcaption { margin-top: 12px; text-align: center; font: 600 14.5px var(--f-head); color: var(--muted); }
