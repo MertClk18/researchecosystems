@@ -137,11 +137,21 @@
   }), { threshold: 0.15 });
   $$('.reveal').forEach((el) => (reduced ? el.classList.add('in') : rio.observe(el)));
 
-  // ---------- Demo forms (prototype only: Wix Forms handles submission on the live site)
-  $$('[data-demo-form]').forEach((f) => f.addEventListener('submit', (e) => {
+  // ---------- Forms: static site, so submitting opens the visitor's email app with a filled-in message to us.
+  // The fields are kept, so nothing is lost if no email app opens. (Wix Forms sends directly on the Wix site.)
+  $$('[data-mail-form]').forEach((f) => f.addEventListener('submit', (e) => {
     e.preventDefault();
+    const label = (el) => el.closest('label').querySelector('span').firstChild.textContent.trim();
+    const lines = [], picked = $$('[name="interest"]:checked', f).map(label);
+    if (picked.length) lines.push(`${f.querySelector('legend').textContent}: ${picked.join(', ')}`);
+    $$('input:not([type="checkbox"]), textarea', f).forEach((el) => {
+      const v = el.value.trim();
+      if (v) lines.push(el.matches('textarea') ? `\n${label(el)}:\n${v}` : `${label(el)}: ${v}`);
+    });
+    const topic = f.elements.subject?.value.trim();
+    const subject = f.dataset.subject + (topic ? `: ${topic}` : '');
     f.querySelector('.form-ok').hidden = false;
-    f.reset();
+    location.href = `mailto:${f.dataset.mailForm}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n').replace(/\n/g, '\r\n'))}`;
   }));
 
   // ---------- Message character counter (contact form)
